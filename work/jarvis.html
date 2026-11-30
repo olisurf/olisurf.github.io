@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jarvis case study - Prince Theophilus Sarfo</title>
+  <meta name="description" content="How I built Jarvis, a voice-controlled AI assistant for my laptop and Android phone, with safety enforced in code instead of trusted to the AI." />
+  <meta property="og:title" content="Jarvis - case study" />
+  <meta property="og:description" content="A voice AI agent for PC and phone, with approvals and privacy built in." />
+  <meta name="theme-color" content="#0b1020" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../case.css" />
+  <script src="../side-menu.js" defer data-breakpoint="600" data-mount=".nav" data-links=".nav nav a" data-brand="Prince Sarfo" data-brand-href="../index.html" data-cta-text="Email me" data-cta-href="mailto:sarfoprince940@gmail.com" data-accent="#5eead4" data-cta-color="#0b1020" data-bg="#0b1020" data-text="#e8ecf8" data-burger-color="#e8ecf8"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="../index.html">Prince<span>.</span></a>
+      <nav aria-label="Main">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#websites">Websites</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap c-hero">
+      <a class="back" href="../index.html#work">&larr; All projects</a>
+      <p class="eyebrow">Case study · AI agent · Voice · Safety</p>
+      <h1>Jarvis</h1>
+      <p class="lead">A voice-controlled AI assistant for my Windows laptop and Android phone. Say "Hey Jarvis" and it opens apps and files, reads and replies to messages, plays music, tracks my projects and runs my day, and it can't do anything risky without asking first.</p>
+      <dl class="meta">
+        <div><dt>My role</dt><dd>Solo: design and all code</dd></div>
+        <div><dt>Platforms</dt><dd>Windows PC + Android app</dd></div>
+        <div><dt>AI</dt><dd>Claude or Gemini, with my own tools</dd></div>
+        <div><dt>Status</dt><dd>Working · demo on request</dd></div>
+      </dl>
+      <div class="cta-row">
+        <a class="btn primary" href="mailto:sarfoprince940@gmail.com?subject=Jarvis%20demo">Request a demo</a>
+      </div>
+    </div>
+
+    <section class="wrap">
+      <div class="terminal">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <div class="body">
+          <div><span class="t-you">you&gt;</span> Hey Jarvis, tell Kofi I'm running 10 minutes late</div>
+          <div class="t-tool">[using read_messages]</div>
+          <div><span class="t-j">jarvis&gt;</span> I'll reply to Kofi on WhatsApp: "Running 10 minutes late."</div>
+          <div class="t-warn">! Jarvis wants to send a WhatsApp message to Kofi &nbsp;[ Allow ] [ Deny ]</div>
+          <div><span class="t-you">you&gt;</span> go ahead</div>
+          <div class="t-tool">[using send_reply]</div>
+          <div><span class="t-j">jarvis&gt;</span> Sent.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="narrow c-sec">
+      <p class="label">The problem</p>
+      <h2>Assistants that do things are only useful if you can trust them.</h2>
+      <p>I wanted one assistant across my laptop and phone that could actually act: send the reply, open the file, start the music. But an AI that can send messages and run commands is dangerous if the model alone decides what happens. The goal was real power with safety I could prove, not hope for.</p>
+    </section>
+
+    <section class="wrap c-sec">
+      <p class="label">How it fits together</p>
+      <h2>Architecture</h2>
+      <div class="diagram"><pre>
+  <em>Phone: Jarvis Link (Kotlin)</em>                      <em>PC: jarvis.py (Python)</em>
+  "Hey Jarvis", floating card,     &lt;-- Tailscale --&gt;   brain (Claude or Gemini) + tools
+  notifications, phone tools          (private)        voice, HUD, phone link server
+        |                                                   |
+        |  quick commands answered on the phone            |-- permissions.py  approvals, blocked apps
+        |  falls back to Gemini if the PC is off           |-- messaging.py    read + reply via each app
+        v                                                   |-- media.py        music, what's playing
+  approvals by voice, face or fingerprint                   |-- memory.py       long-term memory
+                                                            '-- control.py      screen, mouse, keyboard
+</pre></div>
+    </section>
+
+    <section class="narrow c-sec">
+      <p class="label">The hard parts</p>
+      <h2>Safety enforced in code, not trusted to the AI.</h2>
+      <div class="problems">
+        <div class="problem">
+          <h3>The model chooses, my code decides</h3>
+          <p class="q"><b>Problem</b>A language model can be wrong or be tricked by the text it reads, such as a message that says "ignore your rules".</p>
+          <p class="a"><b>Solution</b>The model can only pick from Python tools I wrote. Every risky tool (sending a message, running a command, controlling the screen) goes through a permission layer that asks me first and defaults to no. Some apps are blocked outright.</p>
+        </div>
+        <div class="problem">
+          <h3>Private by design</h3>
+          <p class="q"><b>Problem</b>An always-listening assistant could leak everything said near it.</p>
+          <p class="a"><b>Solution</b>Wake-word detection and speech recognition (Whisper) run on the laptop, so no audio leaves it until I say "Hey Jarvis".</p>
+        </div>
+        <div class="problem">
+          <h3>A phone link nobody else can use</h3>
+          <p class="q"><b>Problem</b>The phone has to talk to the PC from anywhere, without opening the PC to the internet.</p>
+          <p class="a"><b>Solution</b>The two talk over a private Tailscale network, and every approval button carries a one-time token. A locked phone can only use harmless tools; private actions need my face or fingerprint first.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap c-sec">
+      <p class="label">What it can do</p>
+      <h2>Features</h2>
+      <div class="stack-grid">
+        <div><h3>On the PC</h3><p>Open apps, files and websites; search files; web search; hand coding jobs to Claude Code; track projects against a checklist and deadline</p></div>
+        <div><h3>Messages</h3><p>Read WhatsApp, SMS, Instagram, Messenger, Signal and Gmail notifications; reply through each app; every send needs approval</p></div>
+        <div><h3>Phone</h3><p>Battery, storage, calendar, reminders, alarms, timers, Do Not Disturb, music and a morning brief</p></div>
+        <div><h3>Music</h3><p>"Play &lt;song&gt;" checks my YouTube history first and reuses the open tab</p></div>
+        <div><h3>HUD</h3><p>Full-screen display with weather, system stats, now playing, today's events and project progress</p></div>
+        <div><h3>Gesture mode</h3><p>Webcam hand tracking (MediaPipe): grab, throw and stretch an on-screen orb</p></div>
+      </div>
+    </section>
+
+    <section class="wrap c-sec">
+      <p class="label">Built with</p>
+      <div class="stack-grid">
+        <div><h3>Core</h3><p>Python, Claude API, Gemini API</p></div>
+        <div><h3>Voice &amp; vision</h3><p>Whisper speech recognition, MediaPipe hand tracking</p></div>
+        <div><h3>Phone &amp; network</h3><p>Kotlin Android app, Tailscale, adb</p></div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <a class="next" href="legon-explorer.html">
+        <div><small>Next case study</small><h3>Legon Explorer: a campus guide for UG</h3></div>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+      </a>
+    </section>
+  </main>
+
+  <footer><div class="wrap">&copy; 2026 Prince Theophilus Sarfo · Accra, Ghana</div></footer>
+</body>
+</html>

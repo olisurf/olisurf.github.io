@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SiteCheck case study - Prince Theophilus Sarfo</title>
+  <meta name="description" content="How I built SiteCheck, a free website security checker that explains problems in plain English and can't be turned against private networks." />
+  <meta property="og:title" content="SiteCheck - case study" />
+  <meta property="og:description" content="A free, safe website security checker for small businesses, schools and churches." />
+  <meta property="og:image" content="https://olisurf.github.io/images/sitecheck.jpg" />
+  <meta name="theme-color" content="#0b1020" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../case.css" />
+  <script src="../side-menu.js" defer data-breakpoint="600" data-mount=".nav" data-links=".nav nav a" data-brand="Prince Sarfo" data-brand-href="../index.html" data-cta-text="Email me" data-cta-href="mailto:sarfoprince940@gmail.com" data-accent="#5eead4" data-cta-color="#0b1020" data-bg="#0b1020" data-text="#e8ecf8" data-burger-color="#e8ecf8"></script>
+  <style>
+    .split { display: grid; grid-template-columns: 1fr 0.8fr; gap: 40px; align-items: start; }
+    .report { position: sticky; top: 90px; }
+    table.checks { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+    table.checks th, table.checks td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    table.checks th { color: var(--accent-2); font-family: "JetBrains Mono", monospace; font-size: 0.78rem; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+    table.checks td { color: #c6cde4; }
+    @media (max-width: 860px) { .split { grid-template-columns: 1fr; } .report { position: static; max-width: 420px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="../index.html">Prince<span>.</span></a>
+      <nav aria-label="Main">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#websites">Websites</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap c-hero">
+      <a class="back" href="../index.html#work">&larr; All projects</a>
+      <p class="eyebrow">Case study · Security · Open source</p>
+      <h1>SiteCheck</h1>
+      <p class="lead">A free website security check, explained in plain English. Type in a website and get an A&ndash;F report in seconds: what's wrong, why it matters and exactly how to fix it, written for small business owners, schools and churches, not security experts.</p>
+      <dl class="meta">
+        <div><dt>My role</dt><dd>Solo: design, frontend, backend</dd></div>
+        <div><dt>Type</dt><dd>Security tool · web app</dd></div>
+        <div><dt>Tests</dt><dd>24 automated tests</dd></div>
+        <div><dt>Code</dt><dd>Open source on GitHub</dd></div>
+      </dl>
+      <div class="cta-row">
+        <a class="btn primary" href="https://github.com/olisurf/sitecheck">View the code on GitHub &#8599;</a>
+      </div>
+    </div>
+
+    <section class="wrap">
+      <div class="numbers">
+        <div><b>7</b><span>areas checked, from HTTPS to email spoofing</span></div>
+        <div><b>A&ndash;F</b><span>a grade anyone understands, plus a PDF to hand on</span></div>
+        <div><b>45 s</b><span>hard limit on any scan</span></div>
+        <div><b>24</b><span>automated tests, including a deliberately insecure site</span></div>
+      </div>
+    </section>
+
+    <section class="narrow c-sec">
+      <p class="label">The problem</p>
+      <h2>Small organisations can't see their own risks.</h2>
+      <p>Most security scanners are built for experts and produce pages of jargon. A shop owner or a school administrator can't tell whether "missing HSTS" matters, let alone what to tell their web person. Meanwhile their sites leak backups, run outdated software and let scammers send email in their name.</p>
+    </section>
+
+    <section class="wrap c-sec">
+      <div class="split">
+        <div>
+          <p class="label">What it checks</p>
+          <h2>Only what any visitor can already see.</h2>
+          <p>Every check is passive: SiteCheck never attacks, logs in, guesses passwords or changes anything.</p>
+          <table class="checks">
+            <tr><th>HTTPS</th><td>Working, trusted certificate; days until expiry; modern TLS; http:// redirecting to https://</td></tr>
+            <tr><th>Headers</th><td>HSTS, clickjacking protection, Content-Security-Policy, X-Content-Type-Options, Referrer-Policy</td></tr>
+            <tr><th>Cookies</th><td>Secure, HttpOnly and SameSite flags</td></tr>
+            <tr><th>Exposed files</th><td><code>.env</code> secrets, <code>.git</code> history, backups and database exports, verified by content so "not found" pages don't raise false alarms</td></tr>
+            <tr><th>Software</th><td>Version numbers on show; end-of-life WordPress and PHP</td></tr>
+            <tr><th>Email</th><td>SPF and DMARC records that stop scammers sending email as the business</td></tr>
+            <tr><th>Content</th><td>Scripts, styles and images loaded over insecure http:// on secure pages</td></tr>
+          </table>
+        </div>
+        <figure class="report">
+          <img class="shot" src="../images/case/sitecheck-report.jpg" alt="A SiteCheck report with a letter grade and plain-English fixes" width="1100" height="1816" loading="lazy" />
+          <figcaption>A real report: the grade first, then each finding with why it matters and how to fix it.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="narrow c-sec">
+      <p class="label">The hard parts</p>
+      <h2>A scanner that can't be turned into a weapon.</h2>
+      <div class="problems">
+        <div class="problem">
+          <h3>Server-side request forgery (SSRF)</h3>
+          <p class="q"><b>Problem</b>A tool that fetches any address it's given can be pointed at private networks or cloud metadata services.</p>
+          <p class="a"><b>Solution</b>It checks the real IP address at connection time, after DNS, and refuses private, internal, link-local and cloud-metadata addresses (IPv4, IPv6 and IPv4-mapped IPv6). That blocks a hostname that secretly points inside a network, or one that switches mid-scan (DNS rebinding). The same check runs inside its screenshot browser.</p>
+        </div>
+        <div class="problem">
+          <h3>Redirects and abuse</h3>
+          <p class="q"><b>Problem</b>Redirects can smuggle a request somewhere it shouldn't go, and a free scanner can be used to hammer other sites.</p>
+          <p class="a"><b>Solution</b>It only uses ports 80 and 443, follows redirects itself and re-checks every hop, and limits each request by time and size. Each visitor is rate-limited, each site is scanned at most once a minute, and only a few scans run at a time.</p>
+        </div>
+        <div class="problem">
+          <h3>Honest results</h3>
+          <p class="q"><b>Problem</b>Bot-protection pages and custom 404 pages make naive scanners report nonsense.</p>
+          <p class="a"><b>Solution</b>It recognises bot-protection and error pages instead of grading them, and confirms exposed files by their content, so "page not found" never becomes a false alarm.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap c-sec">
+      <p class="label">Built with</p>
+      <h2>Stack</h2>
+      <div class="stack-grid">
+        <div><h3>Backend</h3><p>Node.js, Express, TypeScript</p></div>
+        <div><h3>Frontend</h3><p>React, Vite, Tailwind CSS</p></div>
+        <div><h3>Testing</h3><p>Node's test runner; end-to-end scan of a fake insecure site; proofs that private addresses are refused</p></div>
+      </div>
+    </section>
+
+    <section class="narrow c-sec">
+      <p class="label">Responsible use</p>
+      <div class="learned"><p>Only passive checks are built in. Deeper testing (active scanning, login testing) needs the owner's written permission: probing systems without it is illegal in Ghana under the Cybersecurity Act, 2020, and in most countries.</p></div>
+    </section>
+
+    <section class="wrap">
+      <a class="next" href="jarvis.html">
+        <div><small>Next case study</small><h3>Jarvis: an AI assistant with safety in code</h3></div>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+      </a>
+    </section>
+  </main>
+
+  <footer><div class="wrap">&copy; 2026 Prince Theophilus Sarfo · Accra, Ghana</div></footer>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Legon Explorer case study - Prince Theophilus Sarfo</title>
+  <meta name="description" content="How I built the frontend of Legon Explorer, a campus guide for the University of Ghana: navigation, campus updates, accounts, an admin dashboard and an installable app." />
+  <meta property="og:title" content="Legon Explorer - case study" />
+  <meta property="og:description" content="Frontend of a campus guide for the University of Ghana, built by a team of five." />
+  <meta property="og:image" content="https://olisurf.github.io/images/case/legon-home.jpg" />
+  <meta name="theme-color" content="#0b1020" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../case.css" />
+  <script src="../side-menu.js" defer data-breakpoint="600" data-mount=".nav" data-links=".nav nav a" data-brand="Prince Sarfo" data-brand-href="../index.html" data-cta-text="Email me" data-cta-href="mailto:sarfoprince940@gmail.com" data-accent="#5eead4" data-cta-color="#0b1020" data-bg="#0b1020" data-text="#e8ecf8" data-burger-color="#e8ecf8"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="../index.html">Prince<span>.</span></a>
+      <nav aria-label="Main">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#websites">Websites</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap c-hero">
+      <a class="back" href="../index.html#work">&larr; All projects</a>
+      <p class="eyebrow">Case study · Team project · Frontend</p>
+      <h1>Legon Explorer</h1>
+      <p class="lead">An all-in-one digital guide to the University of Ghana: find any place on campus, get around, and keep up with campus news. A team of five built it; I built the entire frontend and parts of the backend.</p>
+      <dl class="meta">
+        <div><dt>My role</dt><dd>Frontend lead, parts of the backend</dd></div>
+        <div><dt>Team</dt><dd>5 University of Ghana students</dd></div>
+        <div><dt>Platforms</dt><dd>Web (installable) + Android</dd></div>
+        <div><dt>Status</dt><dd>Live · link on request</dd></div>
+      </dl>
+      <div class="cta-row">
+        <a class="btn primary" href="mailto:sarfoprince940@gmail.com?subject=Legon%20Explorer%20demo">Request a live demo</a>
+        <span class="note">The live link is shared on request.</span>
+      </div>
+    </div>
+
+    <div class="wrap hero-shot">
+      <img class="shot" src="../images/case/legon-home.jpg" alt="Legon Explorer home page" width="1200" height="750" />
+      <img class="phone" src="../images/case/legon-mobile.jpg" alt="Legon Explorer on a phone" width="390" height="844" />
+    </div>
+
+    <section class="wrap">
+      <div class="numbers">
+        <div><b>5</b><span>sections in one app: Navigator, Updates, Transport, Accommodation, Heritage</span></div>
+        <div><b>5</b><span>people on the team, frontend owned by me</span></div>
+        <div><b>2</b><span>admin roles with their own dashboards</span></div>
+        <div><b>1</b><span>codebase for phone, tablet and desktop, installable as an app</span></div>
+      </div>
+    </section>
+
+    <section class="narrow c-sec">
+      <p class="label">The problem</p>
+      <h2>A big campus, and the answers are scattered.</h2>
+      <p>The University of Ghana is huge. New students, visitors and even final-year students waste time hunting for lecture halls, offices and hostels, and campus news is spread across notice boards and WhatsApp groups. There was no single place to find a building, see how to get there, and know what's happening on campus.</p>
+    </section>
+
+    <section class="wrap c-sec">
+      <div class="narrow" style="width:100%;max-width:760px;margin:0">
+        <p class="label">What I built</p>
+        <h2>The whole user-facing product.</h2>
+      </div>
+      <ul class="plain" style="max-width:820px">
+        <li><strong>One home for campus life:</strong> a landing page that leads to the Navigator, UG Updates, Transport, Accommodation and Heritage sections.</li>
+        <li><strong>Navigator entry:</strong> "Find your way around the University of Ghana: places, directions and events."</li>
+        <li><strong>Campus updates:</strong> news, events and announcements by category.</li>
+        <li><strong>Accounts:</strong> sign-up with email verification, password reset, saved favourite places, and "log out of other devices".</li>
+        <li><strong>Admin dashboard (staff only):</strong> manage locations and news, read Contact Us messages, analytics, system health, users, reviews, reports and tasks, with role-based access for Super Admins and Admins.</li>
+        <li><strong>Works everywhere:</strong> responsive from phone to desktop, light and dark mode, installable on phones with offline support.</li>
+      </ul>
+      <figure style="margin-top:36px">
+        <img class="shot" src="../images/case/legon-navigator.jpg" alt="Legon Explorer Navigator start screen over a photo of campus" width="1200" height="750" loading="lazy" />
+        <figcaption>The Navigator: one tap to start exploring campus.</figcaption>
+      </figure>
+    </section>
+
+    <section class="narrow c-sec">
+      <p class="label">The hard parts</p>
+      <h2>What took real engineering.</h2>
+      <div class="problems">
+        <div class="problem">
+          <h3>One sign-in across two different apps</h3>
+          <p class="q"><b>Problem</b>The landing page is a fast static page, and the rest is a React app. Users expect to stay signed in on both, but the session token is deliberately kept where JavaScript can't read it.</p>
+          <p class="a"><b>Solution</b>The refresh token lives in an httpOnly cookie, with a companion CSRF cookie for double-submit protection. The static page checks for the companion cookie, then makes one real refresh call through the same-origin API proxy to confirm the session, which is exactly what the React app does on a 401.</p>
+        </div>
+        <div class="problem">
+          <h3>Roles that can't be faked from the browser</h3>
+          <p class="q"><b>Problem</b>Super Admins, Admins and regular users see different dashboards, and anything shown in the browser can be tampered with.</p>
+          <p class="a"><b>Solution</b>The role comes from the signed access token and is used only to decide what to show. The backend still checks every admin request itself, so hiding a button is never the security.</p>
+        </div>
+        <div class="problem">
+          <h3>Building ahead of the backend</h3>
+          <p class="q"><b>Problem</b>The API was built in phases by a teammate, and the frontend couldn't wait for every endpoint to exist.</p>
+          <p class="a"><b>Solution</b>A typed API layer (TanStack Query, with Zod-validated forms) and pages built against agreed contracts, so each screen worked the day its endpoint landed. When something broke in production, I traced it to the exact side, frontend or data, before asking anyone to change code.</p>
+        </div>
+        <div class="problem">
+          <h3>Making a website feel like an app</h3>
+          <p class="q"><b>Problem</b>Most students are on phones. "Add to home screen" only made a plain shortcut, and the menu was unreadable on small screens.</p>
+          <p class="a"><b>Solution</b>A proper web app manifest and service worker on every entry page, a designed app icon, offline support, and a phone-first side drawer, checked on a 390px screen in light and dark mode.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap c-sec">
+      <p class="label">Built with</p>
+      <h2>Stack</h2>
+      <div class="stack-grid">
+        <div><h3>Frontend</h3><p>React, TypeScript, Vite, Tailwind CSS, React Router</p></div>
+        <div><h3>Data &amp; state</h3><p>TanStack Query, Zustand, React Hook Form + Zod</p></div>
+        <div><h3>Charts</h3><p>Recharts (admin analytics)</p></div>
+        <div><h3>Backend (team)</h3><p>Python, Flask REST API</p></div>
+        <div><h3>App</h3><p>Installable web app (manifest + service worker), Android companion</p></div>
+        <div><h3>Hosting</h3><p>Vercel (frontend), separate API host</p></div>
+      </div>
+    </section>
+
+    <section class="narrow c-sec">
+      <p class="label">What I learned</p>
+      <h2>Shipping with a team is its own skill.</h2>
+      <div class="learned">
+        <p>Agreeing on API contracts early saved more time than any clever code. Writing down why each security decision was made (cookies, roles, CSRF) meant teammates could review it instead of guessing. And testing on a real phone screen catches problems no desktop browser shows.</p>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <a class="next" href="chale-pass.html">
+        <div><small>Next case study</small><h3>Chale Pass: tickets nobody can fake</h3></div>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+      </a>
+    </section>
+  </main>
+
+  <footer><div class="wrap">&copy; 2026 Prince Theophilus Sarfo · Accra, Ghana</div></footer>
+</body>
+</html>

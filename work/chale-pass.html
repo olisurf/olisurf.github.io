@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chale Pass case study - Prince Theophilus Sarfo</title>
+  <meta name="description" content="How I built Chale Pass, event ticketing for Ghana: MoMo and card payments, live QR codes that can't be screenshotted, and offline door scanning." />
+  <meta property="og:title" content="Chale Pass - case study" />
+  <meta property="og:description" content="Event ticketing for Ghana with tickets nobody can fake." />
+  <meta property="og:image" content="https://olisurf.github.io/images/case/chalepass-ticket.jpg" />
+  <meta name="theme-color" content="#0b1020" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../case.css" />
+  <script src="../side-menu.js" defer data-breakpoint="600" data-mount=".nav" data-links=".nav nav a" data-brand="Prince Sarfo" data-brand-href="../index.html" data-cta-text="Email me" data-cta-href="mailto:sarfoprince940@gmail.com" data-accent="#5eead4" data-cta-color="#0b1020" data-bg="#0b1020" data-text="#e8ecf8" data-burger-color="#e8ecf8"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="../index.html">Prince<span>.</span></a>
+      <nav aria-label="Main">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#websites">Websites</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap c-hero">
+      <a class="back" href="../index.html#work">&larr; All projects</a>
+      <p class="eyebrow">Case study · Full-stack · Payments · Security</p>
+      <h1>Chale Pass</h1>
+      <p class="lead">Ticketing for campus events, church programmes and concerts in Ghana. Buyers pay with MoMo or card, get a ticket with a QR code, and door staff scan it with any phone. Fake, reused and screenshotted tickets are rejected.</p>
+      <dl class="meta">
+        <div><dt>My role</dt><dd>Solo: design, frontend, backend</dd></div>
+        <div><dt>Type</dt><dd>Full-stack web platform</dd></div>
+        <div><dt>Payments</dt><dd>Paystack · MoMo + card (GHS)</dd></div>
+        <div><dt>Status</dt><dd>Private code · demo on request</dd></div>
+      </dl>
+      <div class="cta-row">
+        <a class="btn primary" href="mailto:sarfoprince940@gmail.com?subject=Chale%20Pass%20demo">Request a live demo</a>
+      </div>
+    </div>
+
+    <div class="wrap hero-shot">
+      <img class="shot" src="../images/case/chalepass-home.jpg" alt="Chale Pass home page listing events" width="1400" height="1050" />
+    </div>
+
+    <section class="wrap">
+      <div class="numbers">
+        <div><b>30 s</b><span>a ticket's QR code changes, so screenshots die within a minute</span></div>
+        <div><b>&lt; 5 ms</b><span>to decide a scan on the door phone, no signal needed</span></div>
+        <div><b>~250 ms</b><span>for a scan to sync to the server once online</span></div>
+        <div><b>0</b><span>decimals in money: every amount is whole pesewas</span></div>
+      </div>
+    </section>
+
+    <section class="narrow c-sec">
+      <p class="label">The problem</p>
+      <h2>At Ghanaian events, the gate is where it all goes wrong.</h2>
+      <p>Paper tickets get photocopied. WhatsApp screenshots get shared around. Organisers collect MoMo payments by hand and match them up in a notebook. At the door, staff have no way to tell a real ticket from a fake one, and the network often drops when hundreds of people arrive at once.</p>
+    </section>
+
+    <section class="wrap c-sec">
+      <p class="label">How it works</p>
+      <h2>From "create event" to "you're in".</h2>
+      <ul class="plain" style="max-width:820px">
+        <li><strong>Organisers</strong> sign up, create an event with ticket types (Regular, VIP, tables) and prices, and add a payout account (bank or MoMo).</li>
+        <li><strong>Buyers</strong> pick tickets and pay with MoMo or card through Paystack, then get each ticket with its own live QR code, by email too.</li>
+        <li><strong>At the door,</strong> staff open a scanner link on any phone: green means valid (and now used), red means used or fake.</li>
+        <li><strong>Organisers</strong> watch a live room: who's inside, entries per minute, each gate's activity, and a message box to every ticket holder.</li>
+      </ul>
+      <div class="gallery" style="margin-top:36px">
+        <figure><img class="shot" src="../images/case/chalepass-checkout.jpg" alt="Event page with ticket checkout" width="1400" height="1050" loading="lazy" /><figcaption>Checkout: ticket types, booking fee shown up front, MoMo or card.</figcaption></figure>
+        <figure><img class="shot" src="../images/case/chalepass-ticket.jpg" alt="Ticket with a live QR code" width="1400" height="1050" loading="lazy" /><figcaption>The ticket: a QR code that refreshes every 30 seconds and still works offline.</figcaption></figure>
+        <figure><img class="shot" src="../images/case/chalepass-live.jpg" alt="Organiser live room with headcount and gate activity" width="1400" height="1050" loading="lazy" /><figcaption>Live room: headcount against capacity, entries per minute and every scan, as it happens.</figcaption></figure>
+        <figure><img class="shot" src="../images/case/chalepass-dashboard.jpg" alt="Organiser dashboard of events and sales" width="1400" height="1050" loading="lazy" /><figcaption>Organiser dashboard: every event's tickets sold and revenue.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="narrow c-sec">
+      <p class="label">The hard parts</p>
+      <h2>Making a ticket nobody can fake.</h2>
+      <div class="problems">
+        <div class="problem">
+          <h3>Screenshots and photocopies</h3>
+          <p class="q"><b>Problem</b>A static QR code is just a picture, so anyone who sees it can copy it.</p>
+          <p class="a"><b>Solution</b>The buyer's phone computes the code itself: an HMAC of the ticket ID and the current 30-second window, using a per-ticket secret derived from a master key that never leaves the server. An old code fails at the gate, and without the secret nobody can make a valid one.</p>
+        </div>
+        <div class="problem">
+          <h3>No signal at the gate</h3>
+          <p class="q"><b>Problem</b>The network drops exactly when the crowd arrives.</p>
+          <p class="a"><b>Solution</b>Door phones download the event's ticket list before doors open and decide each scan locally in under 5 ms. Check-ins queue and sync when the signal comes back, and each ticket is marked used so it only lets one person in.</p>
+        </div>
+        <div class="problem">
+          <h3>Money that adds up, every time</h3>
+          <p class="q"><b>Problem</b>Fees, splits and decimals are where payment bugs hide.</p>
+          <p class="a"><b>Solution</b>Every price is stored as whole pesewas, never decimals. Paystack split payments send the booking fee (5% + GHS 1 per paid ticket) to the platform and the ticket price straight to the organiser. A simulated-payment mode lets the whole flow be built and tested without real money.</p>
+        </div>
+        <div class="problem">
+          <h3>Door staff without admin access</h3>
+          <p class="q"><b>Problem</b>Gate staff need to scan, but shouldn't see sales or need a password.</p>
+          <p class="a"><b>Solution</b>Organisers send each gate a scanner-only link they can switch off any time. If a guest's phone dies, staff can look them up by name, phone or reference and check them in by hand.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap c-sec">
+      <p class="label">Built with</p>
+      <h2>Stack</h2>
+      <div class="stack-grid">
+        <div><h3>Frontend</h3><p>React, TypeScript, Vite, Tailwind CSS</p></div>
+        <div><h3>Backend</h3><p>Node.js, Express, TypeScript, Zod validation, JWT auth</p></div>
+        <div><h3>Data</h3><p>Prisma ORM · SQLite in development, PostgreSQL for launch</p></div>
+        <div><h3>Payments</h3><p>Paystack (MoMo + card), split payments to organisers</p></div>
+        <div><h3>Email</h3><p>Queued ticket emails via Resend</p></div>
+        <div><h3>Testing</h3><p>Playwright end-to-end tests</p></div>
+      </div>
+    </section>
+
+    <section class="narrow c-sec">
+      <p class="label">Also built</p>
+      <ul class="plain">
+        <li><strong>Members-only events:</strong> for example UG students only, verified by a code sent to their @st.ug.edu.gh email, one ticket each.</li>
+        <li><strong>Send tickets to a list:</strong> paste names or upload a CSV and each person gets their own ticket link by email.</li>
+      </ul>
+    </section>
+
+    <section class="wrap">
+      <a class="next" href="sitecheck.html">
+        <div><small>Next case study</small><h3>SiteCheck: website security in plain English</h3></div>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+      </a>
+    </section>
+  </main>
+
+  <footer><div class="wrap">&copy; 2026 Prince Theophilus Sarfo · Accra, Ghana</div></footer>
+</body>
+</html>

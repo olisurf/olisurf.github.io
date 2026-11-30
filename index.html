@@ -109,6 +109,7 @@
     .media { position: relative; }
     .shot { border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 30px 60px -25px rgb(0 0 0 / 0.7); }
     .shot.small { position: absolute; width: 42%; right: -14px; bottom: -22px; border-radius: 12px; }
+    .shot.small.phone { width: 24%; right: -10px; bottom: -28px; border-radius: 18px; }
 
     /* jarvis terminal */
     .terminal { background: #070b16; border: 1px solid var(--line); border-radius: 14px; font: 0.86rem/1.7 "JetBrains Mono", monospace; overflow: hidden; box-shadow: 0 30px 60px -25px rgb(0 0 0 / 0.7); }
@@ -232,6 +233,63 @@
           <p>Each one solves a real problem - and each one is built to be safe when things go wrong.</p>
         </div>
 
+        <article class="project flip">
+          <div class="media">
+            <img class="shot" src="images/case/legon-home.jpg" alt="Legon Explorer home page" width="1200" height="750" loading="lazy" />
+            <img class="shot small phone" src="images/case/legon-navigator-mobile.jpg" alt="Legon Explorer Navigator on a phone" width="390" height="844" loading="lazy" />
+          </div>
+          <div>
+            <p class="tag">Team project · Frontend lead · Full-stack</p>
+            <h3>Legon Explorer</h3>
+            <p>A campus guide for the University of Ghana, built by a team of five. I built the entire frontend and parts of the backend: navigate campus, get around, and keep up with campus news, all in one place.</p>
+            <ul>
+              <li><strong>One home for campus life:</strong> Navigator, UG Updates, Transport, Accommodation and Heritage, behind a single sign-in.</li>
+              <li><strong>Secure sessions across two apps:</strong> httpOnly refresh cookies with CSRF protection, shared by the static landing page and the React app.</li>
+              <li><strong>Role-based admin:</strong> Super Admin and Admin dashboards for locations, news, users, analytics and system health.</li>
+              <li><strong>Feels like an app:</strong> installable on phones with offline support, light and dark mode.</li>
+            </ul>
+            <div class="stack"><span>React</span><span>TypeScript</span><span>Vite</span><span>TanStack Query</span><span>PWA</span><span>Flask API</span></div>
+            <div class="links"><a href="work/legon-explorer.html">Read the case study &rarr;</a><span class="note">Live demo on request</span></div>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="media">
+            <img class="shot" src="images/scamshield.jpg" alt="ScamShield GH flagging a fake MoMo promo message with the warning words highlighted" width="1200" height="750" loading="lazy" />
+          </div>
+          <div>
+            <p class="tag">Machine learning · Security · Open source</p>
+            <h3>ScamShield GH</h3>
+            <p>Paste a suspicious SMS or WhatsApp message and see if it's a Ghana MoMo scam, with the exact warning words highlighted and plain-English advice. It runs entirely in the browser, so the message never leaves the phone.</p>
+            <ul>
+              <li><strong>Rules + a trained model:</strong> 12 weighted warning signs combined with a logistic-regression text model trained on 6,200+ labelled messages.</li>
+              <li><strong>Honest evaluation:</strong> F1 0.96 on held-out real SMS; 0.96 when whole scam types are hidden from training, so it isn't just memorising.</li>
+              <li><strong>One engine, two languages:</strong> Python for training, JavaScript in the browser, with a test that fails if they ever disagree.</li>
+              <li><strong>Sender check:</strong> a MoMo-style receipt sent from a personal number is flagged as fake.</li>
+            </ul>
+            <div class="stack"><span>Python</span><span>scikit-learn</span><span>JavaScript</span><span>pytest</span><span>Vercel</span></div>
+            <div class="links"><a href="https://scamshield-gh.vercel.app">Try it live &#8599;</a></div>
+          </div>
+        </article>
+
+        <article class="project flip">
+          <div class="media">
+            <img class="shot" src="images/coursemate.jpg" alt="CourseMate UG answering where DCIT 203 meets and saving a deadline" width="1200" height="750" loading="lazy" />
+          </div>
+          <div>
+            <p class="tag">AI agent · Tool calling · Students</p>
+            <h3>CourseMate UG</h3>
+            <p>A timetable and deadline assistant for University of Ghana students. Ask "What's next?" or "When am I free Thursday?", or type "DCIT 211 assignment due Friday 5pm" and it's saved with calendar reminders.</p>
+            <ul>
+              <li><strong>A tool-using agent:</strong> seven tools (next class, day schedule, course, room, free time, add and list deadlines); answers come only from tool results, never invented.</li>
+              <li><strong>Works with or without AI:</strong> a built-in intent parser offline, or Gemini function calling through a server function that holds the key.</li>
+              <li><strong>Private:</strong> the tools run in the browser, so deadlines never leave the phone; export to any calendar as .ics with reminders.</li>
+            </ul>
+            <div class="stack"><span>JavaScript</span><span>Gemini API</span><span>Vercel Functions</span><span>node:test</span></div>
+            <div class="links"><a href="https://coursemate-ug.vercel.app">Try it live &#8599;</a></div>
+          </div>
+        </article>
+
         <article class="project">
           <div class="media">
             <img class="shot" src="images/chalepass-home.jpg" alt="Chale Pass home page with events in Accra" width="1200" height="900" loading="lazy" />
@@ -248,7 +306,7 @@
               <li><strong>Crowd control:</strong> live headcount, venue capacity, a control room for organisers, and fake-ticket alerts.</li>
             </ul>
             <div class="stack"><span>TypeScript</span><span>React</span><span>Node.js</span><span>Express</span><span>Prisma</span><span>Paystack</span><span>Playwright</span></div>
-            <div class="links"><span class="note">Private code - live demo on request</span></div>
+            <div class="links"><a href="work/chale-pass.html">Read the case study &rarr;</a><span class="note">Private code · live demo on request</span></div>
           </div>
         </article>
 
@@ -267,7 +325,7 @@
               <li><strong>Tested:</strong> 24 automated tests, including a deliberately insecure fake website.</li>
             </ul>
             <div class="stack"><span>TypeScript</span><span>Node.js</span><span>React</span><span>Tailwind</span><span>Playwright</span></div>
-            <div class="links"><a href="https://github.com/olisurf/sitecheck">View the code on GitHub &rarr;</a></div>
+            <div class="links"><a href="work/sitecheck.html">Read the case study &rarr;</a><a href="https://github.com/olisurf/sitecheck">View the code on GitHub &#8599;</a></div>
           </div>
         </article>
 
@@ -298,14 +356,10 @@
               <li><strong>Phone link:</strong> a private Tailscale network, with one-time tokens on every approval button.</li>
             </ul>
             <div class="stack"><span>Python</span><span>Claude API</span><span>Gemini</span><span>Whisper</span><span>Kotlin</span><span>Tailscale</span></div>
-            <div class="links"><span class="note">Private code - demo on request</span></div>
+            <div class="links"><a href="work/jarvis.html">Read the case study &rarr;</a><span class="note">Private code · demo on request</span></div>
           </div>
         </article>
 
-        <div class="mini">
-          <h3>Campus navigation app</h3>
-          <p>Team of five. I built the entire frontend and parts of the backend of a campus guide for a Ghanaian university: 130+ locations, Android and web, live maps and an admin dashboard. Details on request.</p>
-        </div>
       </div>
     </section>
 
@@ -317,9 +371,41 @@
           <p>Fast, mobile-first websites that turn visitors into customers - with menus, bookings and orders sent straight to WhatsApp.</p>
         </div>
         <div class="grid">
+          <a class="site" href="https://cars-template-chi.vercel.app">
+            <img src="images/adom-motors.jpg" alt="Adom Motors car dealer and rental website" width="1200" height="750" loading="lazy" />
+            <div><h3>Adom Motors</h3><p>Car dealer and rental - stock filters, finance calculator, rental quotes and test drives on WhatsApp.</p><span class="status live">Live site &#8599;</span></div>
+          </a>
+          <a class="site" href="https://interior-template-gamma.vercel.app">
+            <img src="images/odan-studio.jpg" alt="Odan Studio architecture and interior design website" width="1200" height="750" loading="lazy" />
+            <div><h3>&#390;dan Studio</h3><p>Architecture and interiors - recolour real room photos with finishes, project index and consultations.</p><span class="status live">Live site &#8599;</span></div>
+          </a>
+          <a class="site" href="https://clinic-template-gilt.vercel.app">
+            <img src="images/akoma-clinic.jpg" alt="Akoma Clinic medical website" width="1200" height="750" loading="lazy" />
+            <div><h3>Akoma Clinic</h3><p>Family clinic - symptom-based clinic finder, doctors, fees, live opening hours and appointment booking.</p><span class="status live">Live site &#8599;</span></div>
+          </a>
+          <a class="site" href="https://logistics-template-mauve.vercel.app">
+            <img src="images/asafo-freight.jpg" alt="Asafo Freight logistics website" width="1200" height="750" loading="lazy" />
+            <div><h3>Asafo Freight</h3><p>Clearing and haulage - scroll-told port-to-door journey, shipment tracking and an instant freight quote.</p><span class="status live">Live site &#8599;</span></div>
+          </a>
+          <a class="site" href="https://events-template-coral.vercel.app">
+            <img src="images/nhyira-hall.jpg" alt="Nhyira Hall events venue website" width="1200" height="750" loading="lazy" />
+            <div><h3>Nhyira Hall</h3><p>Events venue - invitation intro, capacity by layout, packages, decor rentals and a date-availability calendar.</p><span class="status live">Live site &#8599;</span></div>
+          </a>
+          <a class="site" href="https://photo-studio-template-teal.vercel.app">
+            <img src="images/sankofa-studio.jpg" alt="Sankofa Studio photography website" width="1200" height="750" loading="lazy" />
+            <div><h3>Sank&#596;fa Studio</h3><p>Photography and film - camera-iris intro, filterable gallery, a wedding-day film strip and session booking.</p><span class="status live">Live site &#8599;</span></div>
+          </a>
+          <a class="site" href="https://tutoring-template-rouge.vercel.app">
+            <img src="images/nyansa-academy.jpg" alt="Nyansa Academy tutoring website" width="1200" height="750" loading="lazy" />
+            <div><h3>Nyansa Academy</h3><p>Tutoring centre - try real exam questions with worked steps, live timetable, fees and free-trial booking.</p><span class="status live">Live site &#8599;</span></div>
+          </a>
           <a class="site" href="https://mays-coffee.vercel.app">
             <img src="images/mays-coffee.jpg" alt="May's Coffee website" width="1200" height="750" loading="lazy" />
             <div><h3>May's Coffee</h3><p>Specialty coffee shop - menu, story and table booking.</p><span class="status live">Live site &#8599;</span></div>
+          </a>
+          <a class="site" href="https://asaase-farms.vercel.app">
+            <img src="images/asaase-farms.jpg" alt="Asaase Farms farm produce and smart farming website" width="1200" height="750" loading="lazy" />
+            <div><h3>Asaase Farms</h3><p>Farm website - produce shop with WhatsApp orders, a live machine-monitoring dashboard and a video intro.</p><span class="status live">Live site &#8599;</span></div>
           </a>
           <a class="site" href="https://furniture-shop-template-sandy.vercel.app">
             <img src="images/ahenfie.jpg" alt="Ahenfie royal furniture store" width="1200" height="750" loading="lazy" />
@@ -357,6 +443,19 @@
             <img src="images/athletic-oval-2.jpg" alt="Hoop Hub basketball academy website" width="1200" height="750" loading="lazy" />
             <div><h3>Hoop Hub</h3><p>Basketball academy website - programs, teams, events and sign-ups.</p><span class="status live">Live site &#8599;</span></div>
           </a>
+          <a class="site" href="https://provisions-mart.vercel.app">
+            <img src="images/provisions-mart.jpg" alt="Provisions Mart online grocery shop" width="1200" height="640" loading="lazy" />
+            <div><h3>Provisions Mart</h3><p>Online grocery shop - categories, search, cart and weekly delivery.</p><span class="status live">Live site &#8599;</span></div>
+          </a>
+          <a class="site fit" href="https://weatherly-app-nine.vercel.app">
+            <img src="images/weatherly.jpg" alt="Weatherly weather app showing Accra's forecast" width="972" height="987" loading="lazy" />
+            <div><h3>Weatherly</h3><p>Weather app - live conditions, location search and a 5-day forecast.</p><span class="status live">Live site &#8599;</span></div>
+          </a>
+          <a class="site fit" href="https://ecobud-app-sooty.vercel.app">
+            <img src="images/ecobucks.jpg" alt="EcoBud recycling rewards mobile app" width="702" height="1036" loading="lazy" />
+            <div><h3>EcoBud</h3><p>Recycling rewards app - scan items, earn EcoBucks points, community challenges and a leaderboard.</p><span class="status live">Live site &#8599;</span></div>
+          </a>
+          <!-- Hidden until deployed: Meridian Homes, Rulers of the Court, AngloWorld
           <div class="site">
             <img src="images/meridian-homes.jpg" alt="Meridian Homes real estate website" width="1200" height="750" loading="lazy" />
             <div><h3>Meridian Homes</h3><p>Full-stack real estate site - listings with search and filters, enquiries and an admin panel (Node.js, Express, SQLite).</p><span class="status local">Built &middot; not deployed yet (screenshot from my local copy)</span></div>
@@ -366,21 +465,10 @@
             <div><h3>Rulers of the Court <span class="badge">In progress</span></h3><p>Pro basketball team site - roster, schedule, news and match tickets.</p><span class="status local">Built &middot; not deployed yet (screenshot from my local copy)</span></div>
           </div>
           <div class="site">
-            <img src="images/provisions-mart.jpg" alt="Provisions Mart online grocery shop" width="1200" height="640" loading="lazy" />
-            <div><h3>Provisions Mart</h3><p>Online grocery shop - categories, search, cart and weekly delivery.</p><span class="status local">Built &middot; not deployed yet (screenshot from my local copy)</span></div>
-          </div>
-          <div class="site fit">
-            <img src="images/weatherly.jpg" alt="Weatherly weather app showing Accra's forecast" width="972" height="987" loading="lazy" />
-            <div><h3>Weatherly</h3><p>Weather app - live conditions, location search and a 5-day forecast.</p><span class="status local">Built &middot; not deployed yet (screenshot from my local copy)</span></div>
-          </div>
-          <div class="site fit">
-            <img src="images/ecobucks.jpg" alt="EcoBucks recycling rewards mobile app" width="702" height="1036" loading="lazy" />
-            <div><h3>EcoBucks <span class="badge">In progress</span></h3><p>Mobile app design - recycling rewards, community challenges and points.</p><span class="status local">Built &middot; not deployed yet (screenshot from my local copy)</span></div>
-          </div>
-          <div class="site">
             <img src="images/angloworld.jpg" alt="AngloWorld airline flight booking page" width="1200" height="650" loading="lazy" />
             <div><h3>AngloWorld <span class="badge">In progress</span></h3><p>Airline website - flight search, deals, booking, check-in and flight status.</p><span class="status local">Built &middot; not deployed yet (screenshot from my local copy)</span></div>
           </div>
+          -->
         </div>
 
         <h3 style="margin-top:56px;font-size:1.5rem">Currently building</h3>
@@ -391,12 +479,6 @@
             <h3>Photography studio website</h3>
             <p>Accra · portfolio gallery with category filters, packages and pricing, booking with online payment.</p>
             <a href="mailto:sarfoprince940@gmail.com?subject=Private%20preview%20request%3A%20photography%20studio%20website">Request a private preview &rarr;</a>
-          </div>
-          <div class="wip">
-            <span class="lock"><svg width="12" height="12" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 9V7a5 5 0 0 1 10 0v2h1v9H4V9zm2 0h6V7a3 3 0 0 0-6 0z"/></svg> Private · in progress</span>
-            <h3>Café website with WhatsApp ordering</h3>
-            <p>East Legon · menu and pastry counter, table reservations, an order cart that sends straight to WhatsApp, live opening hours.</p>
-            <a href="mailto:sarfoprince940@gmail.com?subject=Private%20preview%20request%3A%20caf%C3%A9%20website">Request a private preview &rarr;</a>
           </div>
         </div>
       </div>
